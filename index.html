@@ -50,17 +50,19 @@
     <div class="location" id="location" style="display:none;"></div>
   </div>
   <script>
-    // 使用 ip-api.com 免费API
-    fetch('https://ip-api.com/json/?lang=zh-CN')
+    // 使用 Cloudflare Worker 获取真实IP和归属地
+    const workerUrl = 'https://old-salad-9be0.livesiy.workers.dev/';
+
+    fetch(workerUrl)
       .then(response => response.json())
       .then(data => {
         document.getElementById('loading').style.display = 'none';
         document.getElementById('ip').style.display = '';
         document.getElementById('location').style.display = '';
-        document.getElementById('ip').textContent = data.query || '未知IP';
+        document.getElementById('ip').textContent = data.ip || '未知IP';
         document.getElementById('location').textContent =
           (data.country || '') +
-          (data.regionName ? ' · ' + data.regionName : '') +
+          (data.region ? ' · ' + data.region : '') +
           (data.city ? ' · ' + data.city : '');
       })
       .catch(() => {
